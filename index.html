@@ -350,6 +350,38 @@
     .year-head .yh-line { background: var(--rule); }
     .scholar-link { background: transparent; border: 1px solid rgba(27,31,42,0.3); color: #374151; min-height: 44px; }
     .scholar-link:hover { color: var(--navy); border-color: var(--navy); background: rgba(35,57,91,0.06); }
+    .orcid-icon { width: 1rem; height: 1rem; flex: none; }
+    html.orcid-open, html.orcid-open body { overflow: hidden; overscroll-behavior: none; }
+    .orcid-dialog {
+      position: fixed; inset: 0; margin: auto; padding: 0;
+      width: min(42rem, calc(100% - 2rem)); max-width: none;
+      max-height: calc(100% - 2rem); max-height: calc(100dvh - 2rem);
+      overflow: auto; overscroll-behavior: contain;
+      color: var(--ink); background: var(--paper);
+      border: 1px solid var(--rule); border-radius: 6px;
+      box-shadow: 0 14px 40px rgba(27,31,42,0.2);
+    }
+    .orcid-dialog:not([open]) { display: none; }
+    .orcid-dialog::backdrop { background: rgba(27,31,42,0.58); }
+    .orcid-panel { padding: clamp(1rem, 4vw, 1.75rem); overflow-wrap: anywhere; }
+    .orcid-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    #orcidTitle { color: var(--navy); font-size: 1.25rem; font-weight: 700; }
+    #orcidStatus, .orcid-meta, .orcid-match, .orcid-original-title {
+      color: var(--muted); font-size: 0.8125rem;
+      font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    }
+    .orcid-list { margin: 0.75rem 0; padding: 0; list-style: none; }
+    .orcid-list > li { padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+    .orcid-list a { font-weight: 600; }
+    .orcid-match { color: var(--navy); }
+    .orcid-dialog a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.2em; }
+    .orcid-button {
+      min-height: 44px; padding: 0.375rem 0.75rem; border: 1px solid var(--rule);
+      border-radius: 6px; color: var(--navy); font-size: 0.8125rem; white-space: nowrap;
+    }
+    .orcid-button:hover { background: rgba(35,57,91,0.08); border-color: var(--navy); }
+    .orcid-dialog :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+    .orcid-footer { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
     .pub-search { background: #fff; border: 1px solid rgba(27,31,42,0.3); min-height: 44px; }
     .pub-search:focus { border-color: var(--navy); }
     .pub-search::placeholder { color: #6B7280; }
@@ -526,8 +558,16 @@
   <!-- Scholar profile links -->
   <!-- Google Scholar / KRI 버튼은 URL 확정 시 추가 (현재 숨김) -->
   <div class="relative z-10 flex flex-wrap gap-2 justify-center mb-14">
-    <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" target="_blank" rel="noopener">
-      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM8.6 17H7.1V9.6h1.5V17zm-.75-8.4a.95.95 0 1 1 0-1.9.95.95 0 0 1 0 1.9zm6.05 8.4h-1.5V9.6h1.44v1h.02c.3-.55 1.04-1.13 2.14-1.13 2.29 0 2.71 1.5 2.71 3.46V17h-1.5v-3.78c0-.9-.02-2.06-1.26-2.06-1.26 0-1.45.98-1.45 2V17z"/></svg>
+    <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" data-orcid-trigger target="_blank" rel="noopener">
+      <!-- ORCID vector from ORCID/orcid-angular: src/assets/vectors/orcid.logo.icon.svg -->
+      <svg class="orcid-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" fill="#A6CE39"/>
+        <g transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+          <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"/>
+          <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z"/>
+          <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z"/>
+        </g>
+      </svg>
       ORCID
     </a>
     <a href="mailto:sweum@bufs.ac.kr" class="scholar-link">
@@ -604,7 +644,17 @@
       <p class="text-sm text-slate-500 leading-relaxed mb-4">마케팅 애널리틱스와 텍스트마이닝 기법으로 소비자의 목소리를 데이터에서 읽어내는 연구를 하고 있습니다. 한국연구재단·정석물류학술재단 과제를 수행하며 KCI·SCI급 학술지에 <span data-stat-text="totalPapers">46</span>편의 논문을 발표했습니다.</p>
       <!-- Google Scholar / KRI 버튼은 URL 확정 시 추가 (현재 숨김) -->
       <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-        <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" target="_blank" rel="noopener">ORCID</a>
+        <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" data-orcid-trigger target="_blank" rel="noopener">
+          <svg class="orcid-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+            <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" fill="#A6CE39"/>
+            <g transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+              <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"/>
+              <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z"/>
+              <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z"/>
+            </g>
+          </svg>
+          ORCID
+        </a>
       </div>
     </div>
   </div>
@@ -1130,6 +1180,23 @@
   </svg>
 </button>
 
+<dialog id="orcidDialog" class="orcid-dialog" role="dialog" aria-modal="true" aria-labelledby="orcidTitle">
+  <div class="orcid-panel">
+    <header class="orcid-header">
+      <div>
+        <h2 id="orcidTitle">ORCID iD 0000-0002-9913-2788</h2>
+        <p id="orcidStatus" role="status"></p>
+      </div>
+      <button id="orcidClose" class="orcid-button" type="button" autofocus>닫기</button>
+    </header>
+    <button id="orcidRetry" class="orcid-button mt-3" type="button" hidden>재시도</button>
+    <ul id="orcidWorks" class="orcid-list" role="list" hidden></ul>
+    <footer class="orcid-footer">
+      <a id="orcidProfile" href="https://orcid.org/0000-0002-9913-2788" target="_blank" rel="noopener">ORCID에서 전체 보기 ↗</a>
+    </footer>
+  </div>
+</dialog>
+
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
   // ══════════════════════════════════════════
@@ -1545,6 +1612,346 @@
       fadeObserver.observe(el);
     });
   }
+</script>
+<script>
+  (() => {
+    const dialog = document.getElementById('orcidDialog');
+    if (typeof dialog.showModal !== 'function') return;
+
+    const closeButton = document.getElementById('orcidClose');
+    const retryButton = document.getElementById('orcidRetry');
+    const status = document.getElementById('orcidStatus');
+    const list = document.getElementById('orcidWorks');
+    const profileUrl = document.getElementById('orcidProfile').href;
+    const recordApi = 'https://pub.orcid.org/v3.0/0000-0002-9913-2788';
+    const ORCID_EN_TITLES = [
+     {
+      "doi": "10.37297/ier.2026.6.11.3.423",
+      "ko": "딥러닝기반 친환경 소비자 불만족 감성강도 측정 연구",
+      "en": "Measuring Dissatisfaction Sentiment Intensity of Green Consumers Using Deep Learning"
+     },
+     {
+      "doi": "10.37297/ier.2025.12.10.4.213",
+      "ko": "생성형 인공지능에 대한 대학생 경험 조사연구: B대학을 중심으로",
+      "en": "A Study on University Students' Experiences with Generative Artificial Intelligence : Focused on B University"
+     },
+     {
+      "doi": "10.20288/jcs.2024.27.4.163",
+      "ko": "토픽모델링을 활용한 중국 e-커머스에 대한 소비자 인식 연구",
+      "en": "A Study on Consumer Perception of Chinese E-Commerce Using Topic Modeling"
+     },
+     {
+      "doi": "10.37297/ier.2024.9.9.3.215",
+      "ko": "해외 온라인 플랫폼에 대한 소비자 인식 연구: 중국 e커머스를 중심으로",
+      "en": "A Study on Consumer Perceptions of International Online Platforms: Focusing on Chinese e-commerce"
+     },
+     {
+      "doi": "10.37202/kmmr.2023.28.3.1",
+      "ko": "고객 만족의 3 요인 이론을 이용한 경쟁사 서비스 품질 속성 비교: 대한항공과 싱가폴항공을 중심으로",
+      "en": "Comparison of Competitors’ Service Quality Attributes Using the 3-factor Theory of Customer Satisfaction : Focusing on Korean Air and Singapore Airlines"
+     },
+     {
+      "doi": "10.37727/jkdas.2023.25.3.1005",
+      "ko": "배달 서비스 플랫폼의 가치공동파괴와 회복에 관한 연구",
+      "en": "Study on the Destruction and Restoration of Common Values in Delivery Service Platforms: Focusing on CONCOR Analysis"
+     },
+     {
+      "doi": "10.31667/jhts.2023.04.99.81",
+      "ko": "로짓분석(logit analysis)을 활용한 호텔 서비스 품질 속성에 관한 연구",
+      "en": "A study on hotel service quality attributes using logit analysis"
+     },
+     {
+      "doi": "10.37297/ier.2023.3.8.1.159",
+      "ko": "토픽모델링을 활용한 항공 서비스 품질 속성 연구",
+      "en": "A Study on Airline Service Quality Attributes Using Topic Modeling"
+     },
+     {
+      "doi": "10.37727/jkdas.2022.24.5.1941",
+      "ko": "학생만족도에 대한 교육품질 속성의 비대칭·비선형 영향 연구",
+      "en": "A study on the asymmetry and non-linear effects of education quality attributes on student satisfaction"
+     },
+     {
+      "doi": "10.51858/kbmj.2022.10.6.3.25",
+      "ko": "항공사 서비스 품질에 대한 고객 가성비 인식에 관한 연구",
+      "en": "A study on customer value-for-money perception on airline service quality"
+     },
+     {
+      "doi": "10.23839/kabe.2022.37.5.1",
+      "ko": "카페 서비스품질 측정에 관한 연구: 마케팅 애널리틱스 접근법",
+      "en": "A Study on Measuring Cafe Service Quality: Marketing Analytics Approach"
+     },
+     {
+      "doi": "10.20288/jcs.2022.25.3.65",
+      "ko": "3요인 이론을 이용한 경쟁사 속성 비교 연구: 중국항공사와 한국항공사 중심으로",
+      "en": "Comparative Study on Competitor Attributes using Three-factor Theory : Focusing on China Airlines and Korean Airlines"
+     },
+     {
+      "doi": "10.37297/ier.2022.08.7.2.1",
+      "ko": "토픽모델링을 활용한 가치공동창출과 가치공동파괴 요인 분석 연구",
+      "en": "A Study on Value Co-Creation and Value Co-Destruction Using Topic Modeling"
+     },
+     {
+      "doi": "10.51858/kbmj.2022.02.6.1.167",
+      "ko": "항공사 서비스품질에 대한 고객인식 분석 연구 -A 항공사를 중심으로-",
+      "en": "A study on customer perception analysis on airline service quality: Focus on A airline"
+     },
+     {
+      "doi": "10.23839/kabe.2021.36.4.25",
+      "ko": "구조적 등위성 분석을 활용한 강의평가 연구",
+      "en": "A Study on Lecture Comments using CONCOR Analysis"
+     },
+     {
+      "doi": "10.33645/cnc.2020.04.42.4.757",
+      "ko": "문화공연 청중의 문화적 취향에 관한 연구",
+      "en": "A Study on the Cultural Taste of the Audience of Cultural Performance"
+     },
+     {
+      "doi": "10.20288/jcs.2019.22.4.75",
+      "ko": "점포 내 고객의 정서적 경험이 재방문의도에 미치는 영향-중국 소비자를 중심으로-",
+      "en": "The Effects of In-Store Emotional experiences on Revisit Intention - focusing on Chinese consumer -"
+     },
+     {
+      "doi": "10.17855/jlas.2018.11.37.4.53",
+      "ko": "소셜미디어 인게이지먼트의 문화 간 차이 연구- 미국 내 히스패닉과 비히스패닉 계 비교를 통한",
+      "en": "Cultural Difference in Social Media Engagement : A Comparative Studies on Hispanics and Non-Hispanics in USA"
+     },
+     {
+      "doi": "10.23839/kabe.2018.33.5.1",
+      "ko": "공급업체와 구매업체의 관계인식이 성과에 미치는 영향에 관한 연구",
+      "en": "A Study on the Effect of the Supplier and Purchaser Companies’ Perception of Relationship on the Performance"
+     },
+     {
+      "doi": "10.20434/kricm.2017.12.8.4.15",
+      "ko": "조직시민행동이 조직성과에 미치는 영향에 관한 연구",
+      "en": "A Study on the Effect of Organizational Citizenship Behavior on Organizational Performance"
+     },
+     {
+      "doi": "10.35736/jcs.28.2.4",
+      "ko": "소비자의 지속적인 친환경소비행동을 어떻게 이끌어 낼 수 있는가?",
+      "en": "A Study on Promotion of Sustainable Environment-friendly Consumption Behavior of Consumers"
+     },
+     {
+      "doi": "10.18807/jsrs.2016.6.2.215",
+      "ko": "서비스실패의 허용영역과 심각성 지각에 영향을 미치는 요인에 관한 연구",
+      "en": "A Study on the Factors Affecting the Service Failure ZOT and severity Perception"
+     },
+     {
+      "doi": "10.14396/jhrmr.2016.23.1.365",
+      "ko": "BtoB거래에서의 협업 Quality 측정도구 개발과 조직성과와의 관계 연구",
+      "en": "The Study on Develop a Measuring Collaboration Quality and Organizational Performance in Business to Business Market"
+     },
+     {
+      "doi": "10.14396/jhrmr.2015.22.3.109",
+      "ko": "지각된 동료의 조직시민행동과 프렌드십이 직무성과에 미치는 영향",
+      "en": "The Effects of Organization Citizenship Behavior and Friendship between Colleagues on Job Performance - Focusing on Service Retailers -"
+     },
+     {
+      "doi": "10.14396/jhrmr.2015.22.1.171",
+      "ko": "즐거움이 과연 조직성과에 긍정적인 영향을 미칠까? - 생활협동조합을 중심으로 -",
+      "en": "Does Enjoyment Have a Positive Effect on the Performance of the Organization? - Focusing on Consumer Cooperative -"
+     },
+     {
+      "doi": null,
+      "ko": "대학생 PSC 핵심역량 진단도구 개발 연구 -B대학 사례를 중심으로-",
+      "en": "Study on the PSC Core Competencies Instrument Development for College Students"
+     },
+     {
+      "doi": null,
+      "ko": "로고스경영연구(LMR) 20년: 문헌계량학적 회고",
+      "en": "Twenty years of the Journal of Logos Management Review: A Bibliometric Analysis Approach"
+     },
+     {
+      "doi": null,
+      "ko": "감성 분석을 활용한 온라인 식품 유통 플랫폼 브랜드 개성 측정 연구",
+      "en": "A Study on Brand Personality Measurement of Online Food Distribution Platform Using Sentiment Analysis"
+     },
+     {
+      "doi": null,
+      "ko": "비대칭성을 활용한 항공 서비스 품질 속성 연구",
+      "en": "A Study on the Attributes of Airline Service Quality Using Asymmetry"
+     },
+     {
+      "doi": null,
+      "ko": "공동가치파괴 행동에 대한 소비자 반응 연구",
+      "en": "A Study on Consumer Response to Value Co-Destruction Behavior"
+     },
+     {
+      "doi": null,
+      "ko": "승객 이용 후기의 감성분석을 이용한 항공 서비스 품질 측정",
+      "en": "Using Sentiment Analysis of Passengers' Reviews to Analyze Airline Service Quality"
+     },
+     {
+      "doi": null,
+      "ko": "텍스트 마이닝을 활용한 Youtube 광고에 대한 소비자 인식 분석",
+      "en": "A Study on Analysis of consumer perception of YouTube advertising using text mining"
+     },
+     {
+      "doi": null,
+      "ko": "증강현실 광고유형이 브랜드애착에 미치는 영향에 관한 연구",
+      "en": "A Study on the Influence of Augment Reality(AR) Types on Brand Attachment"
+     },
+     {
+      "doi": null,
+      "ko": "BtoB 기업간 형성된 사회적 자본이 기업성과에 미치는 영향에 관한 연구 - 지식흡수역량의 매개적 조절효과를 중심으로 -",
+      "en": "A Study on the Influence of Social Capital on the Firm’s Performance - Focusing on the Mediated moderation effect of Knowledge Absorption Capacity -"
+     },
+     {
+      "doi": null,
+      "ko": "소비자의 공감반응을 끌어낼 수 있는 사회적기업의 사회공헌 활동에 관한 연구",
+      "en": "A study on the Social Contribution Activities of Social Enterprises which can bring out Customer's Empathic Response - Focusing on Familiarity and Authenticity -"
+     },
+     {
+      "doi": null,
+      "ko": "참여를 통한 즐거움이 관계품질과 조직성과에 미치는 영향에 관한 연구 – 생활협동조합을 중심으로 –",
+      "en": "A Study on the Effect of Participation-Induced Pleasure on the Relational Quality and Organization Performance: Focusing on the Living Cooperative Association"
+     }
+    ];
+    const stripDoiPrefix = value => value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
+    const localDois = new Set(PUBLICATIONS.filter(p => p.doi).map(p => stripDoiPrefix(p.doi).toLowerCase()));
+    const normalizeTitle = value => value.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+    const titlesByDoi = new Map();
+    const titlesByKorean = new Map();
+    for (const entry of ORCID_EN_TITLES) {
+      if (entry.doi) titlesByDoi.set(stripDoiPrefix(entry.doi).toLowerCase(), entry);
+      titlesByKorean.set(normalizeTitle(entry.ko), entry);
+    }
+    const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>' };
+    // Decode only escapeHtml's entities in one pass before writing plain text to the DOM.
+    const orcidText = value => escapeHtml(String(value ?? '')).replace(/&(?:amp|lt|gt);/g, entity => entities[entity]);
+    let trigger;
+    let attempted = false;
+    let loading = false;
+    let pointerOnBackdrop = false;
+
+    function safeWorkUrl(value) {
+      try {
+        const url = new URL(orcidText(value));
+        return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function readWork(summary) {
+      const date = summary['publication-date'];
+      const year = orcidText(date?.year?.value);
+      const doiValue = summary['external-ids']?.['external-id']?.find(id =>
+        id['external-id-type'] === 'doi' && id['external-id-value']?.trim()
+      )?.['external-id-value'];
+      const doi = stripDoiPrefix(orcidText(doiValue));
+      const putCode = orcidText(summary['put-code']);
+      const fallbackUrl = /^\d+$/.test(putCode) ? recordApi + '/work/' + putCode : profileUrl + '#works';
+      const href = doi
+        ? 'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/')
+        : safeWorkUrl(summary.url?.value) || fallbackUrl;
+
+      const title = orcidText(summary.title?.title?.value);
+      const translation = titlesByDoi.get(doi.toLowerCase()) ?? titlesByKorean.get(normalizeTitle(title));
+      return {
+        title: title || '제목 없음',
+        translation,
+        details: [year, orcidText(summary['journal-title']?.value), orcidText(summary.type), doi && 'DOI ' + doi].filter(Boolean),
+        dateOrder: (Number(year) || 0) * 10000
+          + (Number(orcidText(date?.month?.value)) || 0) * 100
+          + (Number(orcidText(date?.day?.value)) || 0),
+        href,
+        onHomepage: localDois.has(doi.toLowerCase()),
+      };
+    }
+
+    function renderWork(work) {
+      const item = document.createElement('li');
+      const title = document.createElement('a');
+      title.href = work.href;
+      title.target = '_blank';
+      title.rel = 'noopener noreferrer';
+      title.textContent = work.translation?.en ?? work.title;
+      if (work.translation) title.lang = 'en';
+      item.append(title);
+
+      if (work.translation) {
+        const originalTitle = document.createElement('p');
+        originalTitle.className = 'orcid-original-title';
+        originalTitle.textContent = work.translation.ko;
+        item.append(originalTitle);
+      }
+
+      if (work.details.length || work.onHomepage) {
+        const metadata = document.createElement('p');
+        metadata.className = 'orcid-meta';
+        metadata.textContent = work.details.join(' · ');
+        if (work.onHomepage) {
+          const match = document.createElement('span');
+          match.className = 'orcid-match';
+          match.textContent = '홈페이지 목록에 있음';
+          if (work.details.length) metadata.append(' · ');
+          metadata.append(match);
+        }
+        item.append(metadata);
+      }
+      return item;
+    }
+
+    async function loadWorks() {
+      if (loading) return;
+      attempted = loading = true;
+      if (document.activeElement === retryButton) closeButton.focus();
+      retryButton.hidden = true;
+      status.textContent = 'ORCID 업적을 불러오는 중입니다…';
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const response = await fetch(recordApi + '/works', {
+          headers: { Accept: 'application/json' },
+          signal: controller.signal,
+        });
+        if (!response.ok) throw new Error('ORCID HTTP ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data.group)) throw new Error('Invalid ORCID works response');
+        const works = data.group.map(group => group?.['work-summary']?.[0])
+          .filter(Boolean).map(readWork).sort((a, b) => b.dateOrder - a.dateOrder);
+        list.replaceChildren(...works.map(renderWork));
+        list.hidden = works.length === 0;
+        status.textContent = 'ORCID 등록 ' + works.length + '편'
+          + (works.length === 0 ? ' · 공개 업적이 없습니다.' : '');
+      } catch {
+        status.textContent = 'ORCID 업적을 불러오지 못했습니다.';
+        retryButton.hidden = false;
+      } finally {
+        clearTimeout(timeout);
+        loading = false;
+      }
+    }
+
+    document.querySelectorAll('[data-orcid-trigger]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (dialog.open) return;
+        trigger = link;
+        dialog.showModal();
+        document.documentElement.classList.add('orcid-open');
+        closeButton.focus();
+        if (!attempted) loadWorks();
+      });
+    });
+
+    closeButton.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('pointerdown', event => { pointerOnBackdrop = event.target === dialog; });
+    dialog.addEventListener('click', event => {
+      if (pointerOnBackdrop && event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      document.documentElement.classList.remove('orcid-open');
+      pointerOnBackdrop = false;
+      trigger?.focus({ preventScroll: true });
+    });
+    retryButton.addEventListener('click', loadWorks);
+  })();
 </script>
 </body>
 </html>
