@@ -351,37 +351,6 @@
     .scholar-link { background: transparent; border: 1px solid rgba(27,31,42,0.3); color: #374151; min-height: 44px; }
     .scholar-link:hover { color: var(--navy); border-color: var(--navy); background: rgba(35,57,91,0.06); }
     .orcid-icon { width: 1rem; height: 1rem; flex: none; }
-    html.orcid-open, html.orcid-open body { overflow: hidden; overscroll-behavior: none; }
-    .orcid-dialog {
-      position: fixed; inset: 0; margin: auto; padding: 0;
-      width: min(42rem, calc(100% - 2rem)); max-width: none;
-      max-height: calc(100% - 2rem); max-height: calc(100dvh - 2rem);
-      overflow: auto; overscroll-behavior: contain;
-      color: var(--ink); background: var(--paper);
-      border: 1px solid var(--rule); border-radius: 6px;
-      box-shadow: 0 14px 40px rgba(27,31,42,0.2);
-    }
-    .orcid-dialog:not([open]) { display: none; }
-    .orcid-dialog::backdrop { background: rgba(27,31,42,0.58); }
-    .orcid-panel { padding: clamp(1rem, 4vw, 1.75rem); overflow-wrap: anywhere; }
-    .orcid-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-    #orcidTitle { color: var(--navy); font-size: 1.25rem; font-weight: 700; }
-    #orcidStatus, .orcid-meta, .orcid-match {
-      color: var(--muted); font-size: 0.8125rem;
-      font-family: 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-    }
-    .orcid-list { margin: 0.75rem 0; padding: 0; list-style: none; }
-    .orcid-list > li { padding: 0.75rem 0; border-top: 1px solid var(--rule); }
-    .orcid-list a { font-weight: 600; }
-    .orcid-match { color: var(--navy); }
-    .orcid-dialog a { color: var(--navy); text-decoration: underline; text-underline-offset: 0.2em; }
-    .orcid-button {
-      min-height: 44px; padding: 0.375rem 0.75rem; border: 1px solid var(--rule);
-      border-radius: 6px; color: var(--navy); font-size: 0.8125rem; white-space: nowrap;
-    }
-    .orcid-button:hover { background: rgba(35,57,91,0.08); border-color: var(--navy); }
-    .orcid-dialog :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
-    .orcid-footer { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); }
     .pub-search { background: #fff; border: 1px solid rgba(27,31,42,0.3); min-height: 44px; }
     .pub-search:focus { border-color: var(--navy); }
     .pub-search::placeholder { color: #6B7280; }
@@ -558,18 +527,17 @@
   <!-- Scholar profile links -->
   <!-- Google Scholar / KRI 버튼은 URL 확정 시 추가 (현재 숨김) -->
   <div class="relative z-10 flex flex-wrap gap-2 justify-center mb-14">
-    <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" data-orcid-trigger target="_blank" rel="noopener">
-      <!-- ORCID vector from ORCID/orcid-angular: src/assets/vectors/orcid.logo.icon.svg -->
-      <svg class="orcid-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
-        <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" fill="#A6CE39"/>
-        <g transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
-          <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"/>
-          <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z"/>
-          <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z"/>
-        </g>
-      </svg>
-      ORCID
-    </a>
+    <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" target="_blank" rel="noopener">
+          <svg class="orcid-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+            <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" fill="#A6CE39"/>
+            <g transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
+              <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"/>
+              <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z"/>
+              <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z"/>
+            </g>
+          </svg>
+          ORCID
+        </a>
     <a href="mailto:sweum@bufs.ac.kr" class="scholar-link">
       <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
       이메일
@@ -644,17 +612,7 @@
       <p class="text-sm text-slate-500 leading-relaxed mb-4">마케팅 애널리틱스와 텍스트마이닝 기법으로 소비자의 목소리를 데이터에서 읽어내는 연구를 하고 있습니다. 한국연구재단·정석물류학술재단 과제를 수행하며 KCI·SCI급 학술지에 <span data-stat-text="totalPapers">46</span>편의 논문을 발표했습니다.</p>
       <!-- Google Scholar / KRI 버튼은 URL 확정 시 추가 (현재 숨김) -->
       <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-        <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" data-orcid-trigger target="_blank" rel="noopener">
-          <svg class="orcid-icon" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
-            <path d="M72,36 C72,55.884375 55.884375,72 36,72 C16.115625,72 0,55.884375 0,36 C0,16.115625 16.115625,0 36,0 C55.884375,0 72,16.115625 72,36 Z" fill="#A6CE39"/>
-            <g transform="translate(18.868966, 12.910345)" fill="#FFFFFF">
-              <polygon id="Path" points="5.03734929 39.1250878 0.695429861 39.1250878 0.695429861 9.14431787 5.03734929 9.14431787 5.03734929 22.6930505 5.03734929 39.1250878"/>
-              <path d="M11.409257,9.14431787 L23.1380784,9.14431787 C34.303014,9.14431787 39.2088191,17.0664074 39.2088191,24.1486995 C39.2088191,31.846843 33.1470485,39.1530811 23.1944669,39.1530811 L11.409257,39.1530811 L11.409257,9.14431787 Z M15.7511765,35.2620194 L22.6587756,35.2620194 C32.49858,35.2620194 34.7541226,27.8438084 34.7541226,24.1486995 C34.7541226,18.1301509 30.8915059,13.0353795 22.4332213,13.0353795 L15.7511765,13.0353795 L15.7511765,35.2620194 Z"/>
-              <path d="M5.71401206,2.90182329 C5.71401206,4.441452 4.44526937,5.72914146 2.86638958,5.72914146 C1.28750978,5.72914146 0.0187670918,4.441452 0.0187670918,2.90182329 C0.0187670918,1.33420133 1.28750978,0.0745051096 2.86638958,0.0745051096 C4.44526937,0.0745051096 5.71401206,1.36219458 5.71401206,2.90182329 Z"/>
-            </g>
-          </svg>
-          ORCID
-        </a>
+        <a href="https://orcid.org/0000-0002-9913-2788" class="scholar-link" target="_blank" rel="noopener">ORCID</a>
       </div>
     </div>
   </div>
@@ -1180,23 +1138,6 @@
   </svg>
 </button>
 
-<dialog id="orcidDialog" class="orcid-dialog" role="dialog" aria-modal="true" aria-labelledby="orcidTitle">
-  <div class="orcid-panel">
-    <header class="orcid-header">
-      <div>
-        <h2 id="orcidTitle">ORCID iD 0000-0002-9913-2788</h2>
-        <p id="orcidStatus" role="status"></p>
-      </div>
-      <button id="orcidClose" class="orcid-button" type="button" autofocus>닫기</button>
-    </header>
-    <button id="orcidRetry" class="orcid-button mt-3" type="button" hidden>재시도</button>
-    <ul id="orcidWorks" class="orcid-list" role="list" hidden></ul>
-    <footer class="orcid-footer">
-      <a id="orcidProfile" href="https://orcid.org/0000-0002-9913-2788" target="_blank" rel="noopener">ORCID에서 전체 보기 ↗</a>
-    </footer>
-  </div>
-</dialog>
-
 <!-- ═══ JAVASCRIPT ═══ -->
 <script>
   // ══════════════════════════════════════════
@@ -1612,147 +1553,6 @@
       fadeObserver.observe(el);
     });
   }
-</script>
-<script>
-  (() => {
-    const dialog = document.getElementById('orcidDialog');
-    if (typeof dialog.showModal !== 'function') return;
-
-    const closeButton = document.getElementById('orcidClose');
-    const retryButton = document.getElementById('orcidRetry');
-    const status = document.getElementById('orcidStatus');
-    const list = document.getElementById('orcidWorks');
-    const profileUrl = document.getElementById('orcidProfile').href;
-    const recordApi = 'https://pub.orcid.org/v3.0/0000-0002-9913-2788';
-    const stripDoiPrefix = value => value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
-    const localDois = new Set(PUBLICATIONS.filter(p => p.doi).map(p => stripDoiPrefix(p.doi).toLowerCase()));
-    const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>' };
-    // Decode only escapeHtml's entities in one pass before writing plain text to the DOM.
-    const orcidText = value => escapeHtml(String(value ?? '')).replace(/&(?:amp|lt|gt);/g, entity => entities[entity]);
-    let trigger;
-    let attempted = false;
-    let loading = false;
-    let pointerOnBackdrop = false;
-
-    function safeWorkUrl(value) {
-      try {
-        const url = new URL(orcidText(value));
-        return ['https:', 'http:'].includes(url.protocol) ? url.href : null;
-      } catch {
-        return null;
-      }
-    }
-
-    function readWork(summary) {
-      const date = summary['publication-date'];
-      const year = orcidText(date?.year?.value);
-      const doiValue = summary['external-ids']?.['external-id']?.find(id =>
-        id['external-id-type'] === 'doi' && id['external-id-value']?.trim()
-      )?.['external-id-value'];
-      const doi = stripDoiPrefix(orcidText(doiValue));
-      const putCode = orcidText(summary['put-code']);
-      const fallbackUrl = /^\d+$/.test(putCode) ? recordApi + '/work/' + putCode : profileUrl + '#works';
-      const href = doi
-        ? 'https://doi.org/' + doi.split('/').map(encodeURIComponent).join('/')
-        : safeWorkUrl(summary.url?.value) || fallbackUrl;
-
-      return {
-        title: orcidText(summary.title?.title?.value),
-        details: [year, orcidText(summary['journal-title']?.value), orcidText(summary.type), doi && 'DOI ' + doi].filter(Boolean),
-        dateOrder: (Number(year) || 0) * 10000
-          + (Number(orcidText(date?.month?.value)) || 0) * 100
-          + (Number(orcidText(date?.day?.value)) || 0),
-        href,
-        onHomepage: localDois.has(doi.toLowerCase()),
-      };
-    }
-
-    function renderWork(work) {
-      const item = document.createElement('li');
-      const title = document.createElement('a');
-      title.href = work.href;
-      title.target = '_blank';
-      title.rel = 'noopener noreferrer';
-      title.textContent = work.title || '제목 없음';
-      if (work.title) title.lang = 'en';
-      item.append(title);
-
-      if (work.details.length || work.onHomepage) {
-        const metadata = document.createElement('p');
-        metadata.className = 'orcid-meta';
-        metadata.textContent = work.details.join(' · ');
-        if (work.onHomepage) {
-          const match = document.createElement('span');
-          match.className = 'orcid-match';
-          match.textContent = '홈페이지 목록에 있음';
-          if (work.details.length) metadata.append(' · ');
-          metadata.append(match);
-        }
-        item.append(metadata);
-      }
-      return item;
-    }
-
-    async function loadWorks() {
-      if (loading) return;
-      attempted = loading = true;
-      if (document.activeElement === retryButton) closeButton.focus();
-      retryButton.hidden = true;
-      status.textContent = 'ORCID 업적을 불러오는 중입니다…';
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
-
-      try {
-        const response = await fetch(recordApi + '/works', {
-          headers: { Accept: 'application/json' },
-          signal: controller.signal,
-        });
-        if (!response.ok) throw new Error('ORCID HTTP ' + response.status);
-        const data = await response.json();
-        if (!Array.isArray(data.group)) throw new Error('Invalid ORCID works response');
-        const works = data.group.map(group => group?.['work-summary']?.[0])
-          .filter(Boolean).map(readWork).sort((a, b) => b.dateOrder - a.dateOrder);
-        list.replaceChildren(...works.map(renderWork));
-        list.hidden = works.length === 0;
-        status.textContent = 'ORCID 등록 ' + works.length + '편'
-          + (works.length === 0 ? ' · 공개 업적이 없습니다.' : '');
-      } catch {
-        status.textContent = 'ORCID 업적을 불러오지 못했습니다.';
-        retryButton.hidden = false;
-      } finally {
-        clearTimeout(timeout);
-        loading = false;
-      }
-    }
-
-    document.querySelectorAll('[data-orcid-trigger]').forEach(link => {
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.setAttribute('aria-controls', dialog.id);
-      link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        if (dialog.open) return;
-        trigger = link;
-        dialog.showModal();
-        document.documentElement.classList.add('orcid-open');
-        closeButton.focus();
-        if (!attempted) loadWorks();
-      });
-    });
-
-    closeButton.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('pointerdown', event => { pointerOnBackdrop = event.target === dialog; });
-    dialog.addEventListener('click', event => {
-      if (pointerOnBackdrop && event.target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      if (dialog.open) return;
-      document.documentElement.classList.remove('orcid-open');
-      pointerOnBackdrop = false;
-      trigger?.focus({ preventScroll: true });
-    });
-    retryButton.addEventListener('click', loadWorks);
-  })();
 </script>
 </body>
 </html>
